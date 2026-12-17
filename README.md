@@ -8,6 +8,8 @@ demo showroom portal at `/admin` for stock, bridal orders at the karigar, and th
 > logo, catalogue and photographs, so every page carries a disclosure bar, the footer repeats it, and the site
 > asks search engines not to index it (`robots` noindex, `Disallow: /`).
 
+Live preview: https://kulthiaa-jewel-showroom.vercel.app
+
 Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · fonts self-hosted
 (Cormorant Garamond, Plus Jakarta Sans). No database, no API keys, no environment variables.
 
@@ -20,6 +22,12 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build && npm start
 ```
+
+## Deploy
+
+Vercel, framework preset Next.js, Node 22, no environment variables. The project is connected to this repository's
+`main` branch; the public address is https://kulthiaa-jewel-showroom.vercel.app. Vercel's default deployment
+protection can put per-deployment and preview addresses behind a team login, so share the address above.
 
 ## What is in it
 
@@ -50,6 +58,7 @@ node scripts/scrape-site.mjs     # re-import the catalogue, logo and banners fro
 node scripts/scrape-maps.mjs     # read the Google Maps listing: showroom photo(s) and facts. Plain headless Chromium, no evasion
 node scripts/audit-images.mjs    # every image valid, over 5 KB, local, referenced; no duplicates, hotlinks or template junk (--fix, --prune)
 node scripts/verify.mjs --base http://localhost:3000   # Playwright end-to-end pass, see below
+node scripts/verify.mjs --base https://kulthiaa-jewel-showroom.vercel.app   # the same pass against the live site
 ```
 
 The importer deliberately leaves out the official site's template leftovers ("Office Dress", "Sample product",
@@ -77,8 +86,8 @@ moves cards, reset restores the sample set).
 - **Wording.** The heritage copy is the house's own About text with grammar fixes ("woman who are" to "women who
   are"). Confirm the wording is theirs to keep.
 - **Price breakups.** Shown only where the official figures add up to the listed price (two pieces do not).
-- Pieces added in the portal have no public page, and an unknown piece URL shows the not-found page with HTTP 200
-  (Next.js behaviour with Cache Components), marked noindex.
+- Pieces added in the portal have no public page. An unknown piece URL shows the not-found page, marked noindex
+  (HTTP 404 on Vercel, 200 under `next start`, which is how Next.js streams with Cache Components).
 
 ## Structure
 

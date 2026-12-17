@@ -4,6 +4,10 @@
  *
  *   node scripts/verify.mjs [--base http://localhost:3000] [--out ./verify-out] [--skip-flows]
  *
+ * Pass a deployed address with --base to check the live site (use the public production address: Vercel keeps its
+ * per-deployment and preview addresses behind a team login). When HTTPS_PROXY is set, as in a sandbox, Node and
+ * Chromium are both routed through it.
+ *
  * 1. HTTP: every page route, plus every file under public/images/, answers 200 with an image type and real bytes.
  * 2. Browser (Playwright, headless Chromium): every page loads with zero console errors or warnings, zero hydration
  *    problems, zero failed requests, zero requests to any other origin, no broken <img>, and no template junk text.
@@ -13,6 +17,7 @@
  *
  * Exit code 0 only when every check passes.
  */
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -28,6 +33,18 @@ const BASE = arg("--base", "http://localhost:3000").replace(/\/$/, "");
 const OUT = path.resolve(arg("--out", path.join(root, "verify-out")));
 const SKIP_FLOWS = args.includes("--skip-flows");
 const ORIGIN = new URL(BASE).origin;
+const REMOTE = !["localhost", "127.0.0.1", "[::1]"].includes(new URL(BASE).hostname);
+const PROXY = process.env.HTTPS_PROXY || process.env.https_proxy || "";
+
+// A deployed site is reached through the sandbox proxy, and Node's fetch only uses it when asked. Re-run once with the
+// switch on, the same way the scrape scripts do. Nothing changes for a local run or a machine without a proxy.
+if (REMOTE && PROXY && !process.env.NODE_USE_ENV_PROXY) {
+  const rerun = spawnSync(process.execPath, [fileURLToPath(import.meta.url), ...args], {
+    stdio: "inherit",
+    env: { ...process.env, NODE_USE_ENV_PROXY: "1", NODE_NO_WARNINGS: "1" },
+  });
+  process.exit(rerun.status ?? 1);
+}
 
 fs.mkdirSync(OUT, { recursive: true });
 
@@ -446,13 +463,14 @@ async function flows(browser) {
   console.log(`Verifying ${BASE}\n`);
   const reachable = await fetch(BASE).then((r) => r.status).catch(() => 0);
   if (reachable !== 200) {
-    console.error(`Cannot reach ${BASE} (status ${reachable}). Start the app first.`);
+    const hint = reachable === 401 ? " That address is behind Vercel Authentication, so use the public production address." : REMOTE ? "" : " Start the app first.";
+    console.error(`Cannot reach ${BASE} (status ${reachable}).${hint}`);
     process.exit(2);
   }
 
   await httpChecks();
   const { chromium } = loadPlaywright();
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(REMOTE && PROXY ? { proxy: { server: PROXY, bypass: "localhost,127.0.0.1" } } : {});
   try {
     await pageChecks(browser);
     await widthSweep(browser);
