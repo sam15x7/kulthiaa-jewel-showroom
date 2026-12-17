@@ -1,0 +1,261 @@
+{
+  "source": "https://kulthiaajewel.com",
+  "scrapedAt": "2026-12-17T19:09:34.829Z",
+  "requests": 32,
+  "files": [
+    {
+      "file": "/images/products/b-0002-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/bracelet1.jpg",
+      "bytes": 13618,
+      "sha256": "26b9d1557665276d8aaf22c5839c50719fef608344cb9280f3d870498ac16b3b",
+      "width": 450,
+      "height": 450,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2814-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/NS-2814_re.jpg",
+      "bytes": 27883,
+      "sha256": "3e4304a74ef2ee777168581bbd46297a9a22c637e3984c6a4160605e2a4cccf5",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2782-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/NS-2782_re.jpg",
+      "bytes": 34438,
+      "sha256": "36a0ba5ad13834e852cb82b3cf67f13a69bbacbdea2f322c87bd2e7a4728c7de",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2620-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2620_re.jpg",
+      "bytes": 44931,
+      "sha256": "b82395e059e8f3e79298a6ea2de5ac2c53dbd2898819c32042bfa5af856fc07a",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2661-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2661_re.jpg",
+      "bytes": 36956,
+      "sha256": "2a12b74224143067fd0d55d0807000e7070fd6cf1a921fd35e8c4c41bb90a4c6",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2682-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2682_re.jpg",
+      "bytes": 51446,
+      "sha256": "dedac583efec9e224bf1b0dcfc29a51618ce458915fe91b322372c7dc1f774b2",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2701-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2701_re.jpg",
+      "bytes": 49241,
+      "sha256": "6c8344451accd2e67216a70fe2d5bedb5b7a600039da883b8dc122ec3366f919",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2557-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2557_re.jpg",
+      "bytes": 66812,
+      "sha256": "32307196ec712210e4ed420564c899321dc163fadb530abb59fb088ed920aed9",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2654-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2654_re.jpg",
+      "bytes": 38592,
+      "sha256": "945ba5aef2b8cbbc921199d687d0337cc7fd01f94c4692dd3985a78e820e4d56",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2646-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2646_re.jpg",
+      "bytes": 54191,
+      "sha256": "36ccb7b08589f151aab8a3e63a8db0b5008c9d7aac93c01dcfd26941751e0001",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2502-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2502_re.jpg",
+      "bytes": 46206,
+      "sha256": "a06856624c113066a2cfaaa1a2f20089afb765ba9f70cb90a55ec0f3640b33e4",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2784-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2784_re.jpg",
+      "bytes": 20295,
+      "sha256": "9ec49d95042af0db1c9c61a0954343e9e2d9cdef70d97cf7059a7798d0292d9f",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2540-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2540_re.jpg",
+      "bytes": 36101,
+      "sha256": "8f1448a1fc2762f68dadc60927587b1807875d8a615374371cd36f4547d2c1b3",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-1387-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-1387_re.jpg",
+      "bytes": 50125,
+      "sha256": "472217d4f96ed42d5c3dc8b91fac6564adc8dbd658f9e79baac9ccab8af81d40",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2699-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2699_re.jpg",
+      "bytes": 34557,
+      "sha256": "60f867e10b9659bd458b8a65badf7a3da5b915aa5836bc8138a17f9cb58d554b",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2389-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2389_re.jpg",
+      "bytes": 42505,
+      "sha256": "d6a06720ecf40445946923188cf0f85dc74a752c6e6a4472f91325c0855e25e6",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/n-2670-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/n-2670_re.jpg",
+      "bytes": 37958,
+      "sha256": "11433c1e3f59428fffb02df5cc8098ecc630785f71adf876bf18e288da9b823f",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/products/r-6010-1.jpg",
+      "role": "product",
+      "sourceUrl": "https://kulthiaajewel.com/uploads/R-6010.jpg",
+      "bytes": 31615,
+      "sha256": "835c6b1f1793e39679fe7c6fde40ed8234a6dcc435a4939da9c006bdec02531c",
+      "width": 500,
+      "height": 500,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/brand/logo.png",
+      "role": "logo",
+      "sourceUrl": "https://kulthiaajewel.com/style/front/images/logo/logo3.png",
+      "bytes": 6916,
+      "sha256": "8f8c780015cc8b6f3e547e2d156d283603535c02965f222fadf034b118918b4c",
+      "width": 200,
+      "height": 105,
+      "hasAlpha": true,
+      "reencoded": false
+    },
+    {
+      "file": "/images/brand/logo-light.png",
+      "role": "logo-derived",
+      "sourceUrl": "https://kulthiaajewel.com/style/front/images/logo/logo3.png",
+      "bytes": 5187,
+      "sha256": "ceea5f0d01b54ddb496a852b4d0c9ad3cb49a8db7f57728f62ce101ed2fb0049",
+      "width": 200,
+      "height": 105,
+      "hasAlpha": true,
+      "reencoded": true,
+      "note": "Same logo recoloured ivory for dark backgrounds"
+    },
+    {
+      "file": "/images/hero/couture.jpg",
+      "role": "hero",
+      "sourceUrl": "https://kulthiaajewel.com/style/front/images/banner/banner_new.jpg",
+      "bytes": 456485,
+      "sha256": "484de17f473af0e5f272e99dcc6d06b1fb501f1cce1add8f6dded37d659923f7",
+      "width": 1920,
+      "height": 753,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/hero/evening.jpg",
+      "role": "hero",
+      "sourceUrl": "https://kulthiaajewel.com/style/front/images/banner/banner_2new.jpg",
+      "bytes": 380382,
+      "sha256": "b5ab2ae9957a927aef3703399f29665e99c64f686f712648f0026d9dceaf9d4d",
+      "width": 1920,
+      "height": 753,
+      "hasAlpha": false,
+      "reencoded": false
+    },
+    {
+      "file": "/images/hero/bridal.jpg",
+      "role": "hero",
+      "sourceUrl": "https://kulthiaajewel.com/style/front/images/banner/Bridal.jpg",
+      "bytes": 495882,
+      "sha256": "aef8b777abc66b5791f4be0d9904813f8181c6f8247580a2c9908a4ffe28aa08",
+      "width": 1920,
+      "height": 753,
+      "hasAlpha": false,
+      "reencoded": false
+    }
+  ]
+}

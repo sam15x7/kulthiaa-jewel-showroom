@@ -1,0 +1,669 @@
+[
+  {
+    "sku": "B-0002",
+    "slug": "b-0002",
+    "name": "Diamond bracelet",
+    "category": "Bracelet",
+    "collection": "diamond",
+    "collections": [
+      "diamond"
+    ],
+    "price": 410761,
+    "images": [
+      {
+        "src": "/images/products/b-0002-1.jpg",
+        "width": 450,
+        "height": 450,
+        "alt": "Diamond bracelet B-0002: Rose gold bracelet set with diamonds in a leaf pattern, on white",
+        "bg": "#fdfdfd",
+        "tone": "light"
+      }
+    ],
+    "description": "Diamond bracelet in 14K gold, set with 5.96 ct of diamonds. Gold weight 19.658 g.",
+    "specs": {
+      "goldWeightG": 19.658,
+      "goldPurity": "14K",
+      "diamondCt": 5.96
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/bracelet/2",
+    "skuDerived": true
+  },
+  {
+    "sku": "N-2814",
+    "slug": "n-2814",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 472125,
+    "images": [
+      {
+        "src": "/images/products/n-2814-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2814: Two-strand diamond necklace with long drop earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 7.59 ct of diamonds. Gold weight 29.782 g.",
+    "specs": {
+      "goldWeightG": 29.782,
+      "goldPurity": "14K",
+      "diamondCt": 7.59,
+      "breakup": {
+        "gold": 95825,
+        "making": 29700,
+        "subtotal": 457960,
+        "gst": 14165,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2814/9"
+  },
+  {
+    "sku": "N-2782",
+    "slug": "n-2782",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 1002390,
+    "images": [
+      {
+        "src": "/images/products/n-2782-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2782: Three-strand diamond necklace with a floral clasp and tassel earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 15.85 ct of diamonds. Gold weight 67.46 g.",
+    "specs": {
+      "grossWeightG": 70.63,
+      "goldWeightG": 67.46,
+      "goldPurity": "14K",
+      "diamondCt": 15.85
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2782/10"
+  },
+  {
+    "sku": "N-2620",
+    "slug": "n-2620",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 830780,
+    "images": [
+      {
+        "src": "/images/products/n-2620-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2620: Diamond collar necklace with ruby accents and matching earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 15.76 ct of diamonds. Gold weight 69.018 g.",
+    "specs": {
+      "grossWeightG": 74.79,
+      "goldWeightG": 69.018,
+      "goldPurity": "14K",
+      "diamondCt": 15.76,
+      "breakup": {
+        "gold": 222065,
+        "diamond": 510790,
+        "stone": 4000,
+        "making": 69000,
+        "subtotal": 805855,
+        "gst": 24925
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2620/11"
+  },
+  {
+    "sku": "N-2661",
+    "slug": "n-2661",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 771885,
+    "images": [
+      {
+        "src": "/images/products/n-2661-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2661: V-shaped diamond collar necklace with matching drop earrings, on black",
+        "bg": "#020001",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 13.34 ct of diamonds. Gold weight 71.152 g.",
+    "specs": {
+      "grossWeightG": 73.82,
+      "goldWeightG": 71.152,
+      "goldPurity": "14K",
+      "diamondCt": 13.34,
+      "breakup": {
+        "gold": 228930,
+        "diamond": 448600,
+        "making": 71200,
+        "subtotal": 748730,
+        "gst": 23155,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2661/13"
+  },
+  {
+    "sku": "N-2682",
+    "slug": "n-2682",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 1053780,
+    "images": [
+      {
+        "src": "/images/products/n-2682-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2682: Diamond collar necklace with teardrop motifs and matching earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 18.09 ct of diamonds. Gold weight 96.922 g.",
+    "specs": {
+      "grossWeightG": 100.54,
+      "goldWeightG": 96.922,
+      "goldPurity": "14K",
+      "diamondCt": 18.09,
+      "breakup": {
+        "gold": 311845,
+        "diamond": 611322,
+        "making": 99000,
+        "subtotal": 1022167,
+        "gst": 31613,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2682/15"
+  },
+  {
+    "sku": "N-2701",
+    "slug": "n-2701",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 1070000,
+    "images": [
+      {
+        "src": "/images/products/n-2701-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2701: Diamond necklace with a floral pendant drop and matching earrings, on black",
+        "bg": "#090506",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 15.4 ct of diamonds. Gold weight 77.18 g.",
+    "specs": {
+      "grossWeightG": 80.26,
+      "goldWeightG": 77.18,
+      "goldPurity": "14K",
+      "diamondCt": 15.4,
+      "breakup": {
+        "gold": 248325,
+        "diamond": 712575,
+        "making": 77000,
+        "subtotal": 1037900,
+        "gst": 32100,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2701/16"
+  },
+  {
+    "sku": "N-2557",
+    "slug": "n-2557",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 1259440,
+    "images": [
+      {
+        "src": "/images/products/n-2557-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2557: Diamond and gold necklace with an emerald drop and matching earrings, on black",
+        "bg": "#060405",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 24.92 ct of diamonds. Gold weight 107.416 g.",
+    "specs": {
+      "grossWeightG": 115.86,
+      "goldWeightG": 107.416,
+      "goldPurity": "14K",
+      "diamondCt": 24.92,
+      "breakup": {
+        "gold": 345610,
+        "diamond": 763847,
+        "stone": 5200,
+        "making": 107000,
+        "subtotal": 1221657,
+        "gst": 37783,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2557/17"
+  },
+  {
+    "sku": "N-2654",
+    "slug": "n-2654",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 805700,
+    "images": [
+      {
+        "src": "/images/products/n-2654-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2654: Multi-strand diamond collar necklace with drop earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 15.11 ct of diamonds. Gold weight 73.598 g.",
+    "specs": {
+      "grossWeightG": 75.62,
+      "goldWeightG": 73.598,
+      "goldPurity": "14K",
+      "diamondCt": 15.11,
+      "breakup": {
+        "gold": 236800,
+        "diamond": 471229,
+        "making": 73500,
+        "subtotal": 781529,
+        "gst": 24171,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2654/19"
+  },
+  {
+    "sku": "N-2646",
+    "slug": "n-2646",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 960000,
+    "images": [
+      {
+        "src": "/images/products/n-2646-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2646: Diamond necklace with leaf motifs and ruby accents, with earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 16.06 ct of diamonds. Gold weight 88.388 g.",
+    "specs": {
+      "grossWeightG": 95.11,
+      "goldWeightG": 88.388,
+      "goldPurity": "14K",
+      "diamondCt": 16.06,
+      "breakup": {
+        "gold": 284388,
+        "diamond": 553012,
+        "stone": 5500,
+        "making": 88300,
+        "subtotal": 931200,
+        "gst": 28800,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2646/20"
+  },
+  {
+    "sku": "N-2502",
+    "slug": "n-2502",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 883200,
+    "images": [
+      {
+        "src": "/images/products/n-2502-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2502: Diamond and gold collar necklace with matching earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 17.9 ct of diamonds. Gold weight 68.34 g.",
+    "specs": {
+      "grossWeightG": 71.92,
+      "goldWeightG": 68.34,
+      "goldPurity": "14K",
+      "diamondCt": 17.9,
+      "breakup": {
+        "gold": 219885,
+        "diamond": 568319,
+        "making": 68500,
+        "subtotal": 856704,
+        "gst": 26496,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2502/21"
+  },
+  {
+    "sku": "N-2784",
+    "slug": "n-2784",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 342300,
+    "images": [
+      {
+        "src": "/images/products/n-2784-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2784: Fine diamond line necklace with small drop earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 4.1 ct of diamonds. Gold weight 32.49 g.",
+    "specs": {
+      "grossWeightG": 33.31,
+      "goldWeightG": 32.49,
+      "goldPurity": "14K",
+      "diamondCt": 4.1,
+      "breakup": {
+        "gold": 104535,
+        "diamond": 194996,
+        "making": 32500,
+        "subtotal": 332031,
+        "gst": 10269,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2784/22"
+  },
+  {
+    "sku": "N-2540",
+    "slug": "n-2540",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 926000,
+    "images": [
+      {
+        "src": "/images/products/n-2540-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2540: Wide diamond collar necklace with a medallion centre and earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 16.26 ct of diamonds. Gold weight 83.198 g.",
+    "specs": {
+      "grossWeightG": 85.45,
+      "goldWeightG": 83.198,
+      "goldPurity": "14K",
+      "diamondCt": 16.26,
+      "breakup": {
+        "gold": 267690,
+        "diamond": 547530,
+        "making": 83000,
+        "subtotal": 898220,
+        "gst": 27780,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2540/23"
+  },
+  {
+    "sku": "N-1387",
+    "slug": "n-1387",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 1156600,
+    "images": [
+      {
+        "src": "/images/products/n-1387-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-1387: Diamond necklace with a knot motif and ruby drop, with earrings, on black",
+        "bg": "#060304",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 24.17 ct of diamonds. Gold weight 92.256 g.",
+    "specs": {
+      "grossWeightG": 99.96,
+      "goldWeightG": 92.256,
+      "goldPurity": "14K",
+      "diamondCt": 24.17,
+      "breakup": {
+        "gold": 296835,
+        "diamond": 730567,
+        "stone": 2500,
+        "making": 92000,
+        "subtotal": 1121902,
+        "gst": 34698,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-1387/24"
+  },
+  {
+    "sku": "N-2699",
+    "slug": "n-2699",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 583930,
+    "images": [
+      {
+        "src": "/images/products/n-2699-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2699: Diamond necklace with an emerald teardrop centre and matching earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 10.23 ct of diamonds. Gold weight 53.134 g.",
+    "specs": {
+      "grossWeightG": 56.23,
+      "goldWeightG": 53.134,
+      "goldPurity": "14K",
+      "diamondCt": 10.23,
+      "breakup": {
+        "gold": 170960,
+        "diamond": 339950,
+        "stone": 2500,
+        "making": 53000,
+        "subtotal": 566410,
+        "gst": 17520,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2699/25"
+  },
+  {
+    "sku": "N-2389",
+    "slug": "n-2389",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 806230,
+    "images": [
+      {
+        "src": "/images/products/n-2389-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2389: Diamond necklace with a ruby drop and matching earrings, on black",
+        "bg": "#040202",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 12.29 ct of diamonds. Gold weight 46.662 g.",
+    "specs": {
+      "grossWeightG": 50.42,
+      "goldWeightG": 46.662,
+      "goldPurity": "14K",
+      "diamondCt": 12.29,
+      "breakup": {
+        "gold": 150130,
+        "diamond": 583410,
+        "stone": 2500,
+        "making": 46000,
+        "subtotal": 782040,
+        "gst": 24190,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2389/26"
+  },
+  {
+    "sku": "N-2670",
+    "slug": "n-2670",
+    "name": "Diamond necklace",
+    "category": "Necklace",
+    "collection": "signature-bridal",
+    "collections": [
+      "signature-bridal",
+      "diamond"
+    ],
+    "price": 1022400,
+    "images": [
+      {
+        "src": "/images/products/n-2670-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond necklace N-2670: Diamond mesh choker with gold detail and jhumka earrings, on black",
+        "bg": "#000000",
+        "tone": "dark"
+      }
+    ],
+    "description": "Diamond necklace in 14K gold, set with 19.22 ct of diamonds. Gold weight 87.626 g.",
+    "specs": {
+      "grossWeightG": 92.12,
+      "goldWeightG": 87.626,
+      "goldPurity": "14K",
+      "diamondCt": 19.22,
+      "breakup": {
+        "gold": 281935,
+        "diamond": 622291,
+        "making": 87500,
+        "subtotal": 991726,
+        "gst": 30672,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/necklace-n-2670/27"
+  },
+  {
+    "sku": "R-6010",
+    "slug": "r-6010",
+    "name": "Diamond ring",
+    "category": "Rings",
+    "collection": "diamond",
+    "collections": [
+      "diamond"
+    ],
+    "price": 180865,
+    "images": [
+      {
+        "src": "/images/products/r-6010-1.jpg",
+        "width": 500,
+        "height": 500,
+        "alt": "Diamond ring R-6010: Yellow gold cocktail ring with a cluster of diamond flowers, on white",
+        "bg": "#ffffff",
+        "tone": "light"
+      }
+    ],
+    "description": "Diamond ring in 18K gold, set with 2.46 ct of diamonds. Gold weight 9.238 g.",
+    "specs": {
+      "goldWeightG": 9.238,
+      "goldPurity": "18K",
+      "diamondCt": 2.46,
+      "breakup": {
+        "gold": 39538,
+        "making": 9700,
+        "subtotal": 175598,
+        "gst": 5267,
+        "gstRate": 3
+      }
+    },
+    "sourceUrl": "https://kulthiaajewel.com/shop/product/ring-r-6010/28"
+  }
+]

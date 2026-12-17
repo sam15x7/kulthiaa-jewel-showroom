@@ -1,0 +1,16 @@
+{
+  "logo": {
+    "src": "/images/brand/logo.png",
+    "width": 200,
+    "height": 105,
+    "alt": "Kulthiaa Jewel",
+    "source": "kulthiaajewel.com"
+  },
+  "logoLight": {
+    "src": "/images/brand/logo-light.png",
+    "width": 200,
+    "height": 105,
+    "alt": "Kulthiaa Jewel",
+    "source": "kulthiaajewel.com"
+  }
+}

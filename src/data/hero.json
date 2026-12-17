@@ -1,0 +1,32 @@
+[
+  {
+    "id": "couture",
+    "src": "/images/hero/couture.jpg",
+    "width": 1920,
+    "height": 753,
+    "alt": "A diamond necklace and chandelier earrings on a midnight-blue backdrop",
+    "source": "kulthiaajewel.com",
+    "credit": "Kulthiaa Jewel",
+    "focal": "78% 50%"
+  },
+  {
+    "id": "evening",
+    "src": "/images/hero/evening.jpg",
+    "width": 1920,
+    "height": 753,
+    "alt": "A diamond flower cocktail ring and rose gold and diamond earrings on black",
+    "source": "kulthiaajewel.com",
+    "credit": "Kulthiaa Jewel",
+    "focal": "50% 50%"
+  },
+  {
+    "id": "bridal",
+    "src": "/images/hero/bridal.jpg",
+    "width": 1920,
+    "height": 753,
+    "alt": "A four-strand diamond necklace with long matching earrings on black",
+    "source": "kulthiaajewel.com",
+    "credit": "Kulthiaa Jewel",
+    "focal": "50% 40%"
+  }
+]
