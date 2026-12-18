@@ -1,8 +1,10 @@
 export type CollectionSlug = "diamond" | "ishwaraa-gold" | "taraash-polki" | "kundan" | "signature-bridal";
 
 export interface ProductImage {
-  /** Local path under /public, for example /images/products/n-2557-1.jpg */
+  /** Local path under /public (for example /images/products/n-2557-1.jpg) or a /api/media or blob URL for uploaded photos. */
   src: string;
+  /** Storage key of an uploaded photo. Absent for the bundled seed photography. */
+  key?: string;
   width: number;
   height: number;
   alt?: string;
@@ -59,6 +61,22 @@ export interface Product {
   skuDerived?: boolean;
   /** True for SKUs added through the admin inventory manager. */
   custom?: boolean;
+  /** Database id. Absent on the static seed catalogue. */
+  id?: string;
+  /** Vault status. Only Reserved for Viewing and Sold are ever shown publicly, and only once a person has set them. */
+  status?: InventoryStatus;
+  /** Public certification reference (IGI report number). Never a sample value on the public site. */
+  igiCertNo?: string;
+  /** BIS hallmark HUID, six characters. */
+  huid?: string;
+  /** Internal only. Stripped from every public response. */
+  notes?: string;
+  /** Hidden pieces are saved but not shown on the storefront. */
+  published?: boolean;
+  archived?: boolean;
+  /** True when a private IGI/BIS certificate scan is on file. The file itself is never public. */
+  hasCertificate?: boolean;
+  updatedAt?: string;
 }
 
 export type InventoryStatus = "In Vault" | "On Display" | "Reserved for Viewing" | "Sold";

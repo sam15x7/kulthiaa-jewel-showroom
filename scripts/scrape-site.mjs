@@ -117,7 +117,7 @@ const LOGO_URL = `${BASE}/style/front/images/logo/logo3.png`;
 
 const MIN_BYTES = 5 * 1024;
 const MIN_SHORT_SIDE = 400;
-const MAX_LONG_SIDE = 2400;
+const MAX_LONG_SIDE = 1600;
 
 const JUNK_TEXT = [/office dress/i, /sample product/i, /\$\s?\d/, /sku:\s*12345/i, /metal resin/i, /denouncing pleasure/i, /buy one get one/i, /\d+%\s*off/i, /get offer for/i];
 const JUNK_URL = [/\/style\/front\/images\/products\//i, /\/style\/videos\//i, /\/uploads\/?$/i, /feature-icon/i, /\/banner\/bg-\d+/i];

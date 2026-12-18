@@ -230,8 +230,8 @@
       "sourceUrl": "https://kulthiaajewel.com/style/front/images/banner/banner_new.jpg",
       "bytes": 456485,
       "sha256": "484de17f473af0e5f272e99dcc6d06b1fb501f1cce1add8f6dded37d659923f7",
-      "width": 1920,
-      "height": 753,
+      "width": 1600,
+      "height": 628,
       "hasAlpha": false,
       "reencoded": false
     },
@@ -241,8 +241,8 @@
       "sourceUrl": "https://kulthiaajewel.com/style/front/images/banner/banner_2new.jpg",
       "bytes": 380382,
       "sha256": "b5ab2ae9957a927aef3703399f29665e99c64f686f712648f0026d9dceaf9d4d",
-      "width": 1920,
-      "height": 753,
+      "width": 1600,
+      "height": 628,
       "hasAlpha": false,
       "reencoded": false
     },
@@ -252,8 +252,8 @@
       "sourceUrl": "https://kulthiaajewel.com/style/front/images/banner/Bridal.jpg",
       "bytes": 495882,
       "sha256": "aef8b777abc66b5791f4be0d9904813f8181c6f8247580a2c9908a4ffe28aa08",
-      "width": 1920,
-      "height": 753,
+      "width": 1600,
+      "height": 628,
       "hasAlpha": false,
       "reencoded": false
     }

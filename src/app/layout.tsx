@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { preload } from "react-dom";
 import { ArchDefs } from "@/components/arch";
-import { LatticeDefs } from "@/components/lattice";
+import { MotionHeadScript } from "@/components/motion/head-script";
+import { MotionProvider } from "@/components/motion/provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,31 +18,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121212",
+  themeColor: "#0B0A09",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  preload("/fonts/plus-jakarta-sans-latin-wght-normal.woff2", {
-    as: "font",
-    type: "font/woff2",
-    crossOrigin: "anonymous",
-  });
-  preload("/fonts/cormorant-garamond-latin-wght-normal.woff2", {
-    as: "font",
-    type: "font/woff2",
-    crossOrigin: "anonymous",
-  });
+  preload("/fonts/plus-jakarta-sans-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  preload("/fonts/cormorant-garamond-latin-wght-normal.woff2", { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
 
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <MotionHeadScript />
+        <noscript>
+          <style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style>
+        </noscript>
+      </head>
       <body className="min-h-dvh bg-ivory font-sans text-ink antialiased">
         <ArchDefs />
-        <LatticeDefs />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

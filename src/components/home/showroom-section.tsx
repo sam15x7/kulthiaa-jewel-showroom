@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { BookButton } from "@/components/booking/book-button";
 import { IconExternal, IconMail, IconPhone, IconWhatsApp } from "@/components/icons";
+import { Parallax } from "@/components/motion/parallax";
+import { Reveal } from "@/components/motion/reveal";
 import { MapEmbed } from "@/components/home/map-embed";
 import { SHOWROOM_IMAGES } from "@/lib/assets";
 import { MAPS_DIRECTIONS_URL, SITE, VIEWING_HOURS } from "@/lib/site";
@@ -16,21 +18,24 @@ export function ShowroomSection() {
   const linkClass = "inline-flex items-center gap-3 py-1.5 text-obsidian transition-colors hover:text-champagne-deep";
 
   return (
-    <section id="showroom" className="bg-ivory py-24 sm:py-32">
+    <section id="showroom" className="cv-auto bg-ivory py-28 sm:py-36">
       <div className="wrap">
         {front ? (
           <figure>
-            <div className="relative aspect-[4/3] overflow-hidden bg-velvet sm:aspect-[2.2/1] lg:aspect-[2.81/1]">
-              <Image
-                src={front.src}
-                alt={front.alt}
-                fill
-                sizes="(min-width: 1440px) 1312px, 94vw"
-                quality={85}
-                className="object-cover object-[8%_50%] sm:object-[32%_50%] lg:object-center"
-              />
+            <div className="relative aspect-[4/3] overflow-hidden bg-obsidian sm:aspect-[2.2/1] lg:aspect-[2.81/1]">
+              <Parallax mode="scale" from={1.08} to={1} className="absolute inset-0" frameClassName="absolute inset-0">
+                <Image
+                  src={front.src}
+                  alt={front.alt}
+                  fill
+                  sizes="(min-width: 1440px) 1312px, 94vw"
+                  quality={85}
+                  loading="lazy"
+                  className="object-cover object-[8%_50%] sm:object-[32%_50%] lg:object-center"
+                />
+              </Parallax>
             </div>
-            <figcaption className="mt-3 max-w-3xl text-[0.75rem] leading-relaxed text-stone">
+            <figcaption className="label mt-4 max-w-3xl !text-[0.625rem] !normal-case !tracking-[0.04em] text-stone">
               The entrance on Pretoria Street. {front.credit ?? "Photograph from kulthiaajewel.com."}
             </figcaption>
           </figure>
@@ -38,8 +43,8 @@ export function ShowroomSection() {
 
         <div className="mt-16 grid gap-14 lg:mt-20 lg:grid-cols-[1.15fr_1fr] lg:gap-20">
           <div>
-            <h2 className="display text-[clamp(2.4rem,5vw,4.3rem)] text-obsidian">The Pretoria Street showroom</h2>
-            <address className="mt-7 font-serif text-[1.5rem] not-italic leading-snug text-obsidian">
+            <Reveal as="h2" className="display text-[clamp(2.5rem,5.2vw,4.5rem)] text-obsidian">The Pretoria Street showroom</Reveal>
+            <address className="mt-7 font-serif text-[1.6rem] font-light not-italic leading-snug text-obsidian">
               {SITE.address.line1}
               <br />
               {SITE.address.line2}
@@ -61,7 +66,7 @@ export function ShowroomSection() {
             </div>
           </div>
 
-          <ul className="border-t border-linen pt-6 text-[0.9375rem] lg:mt-3">
+          <ul className="border-t border-obsidian/10 pt-6 text-[0.9375rem] lg:mt-3">
             {SITE.phones.map((p) => (
               <li key={p.tel}>
                 <a href={`tel:${p.tel}`} className={linkClass}>
@@ -87,7 +92,7 @@ export function ShowroomSection() {
           </ul>
         </div>
 
-        <div className="mt-16 h-[20rem] overflow-hidden bg-velvet sm:h-auto sm:aspect-[21/9]">
+        <div className="mt-16 h-[20rem] overflow-hidden bg-obsidian sm:h-auto sm:aspect-[21/9]">
           <MapEmbed />
         </div>
       </div>

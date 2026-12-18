@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { IconGem } from "@/components/icons";
 import { cn } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
@@ -20,41 +19,28 @@ interface ProductImageProps {
    * where they stay sharp instead of enlarging them to fit.
    */
   cap?: number;
+  /** Padding inside the panel, in Tailwind classes. Used for the mat on the piece page. */
+  mat?: string;
+  /** Lazy loading below the fold. */
+  lazy?: boolean;
 }
 
 /**
- * Fills its positioned parent. Pieces without a photo get a quiet plate instead of a broken image.
- *
- * The house photographs its pieces on a plain studio backdrop, black for the necklace sets and white
- * for the bracelet and ring. Every photograph brings its own panel: a layer in the exact backdrop
- * colour sampled from the file, so the picture reads as a jewel resting on velvet (or on white) at
- * any aspect ratio, with no visible edge, even when the file is shown smaller than its panel.
+ * Fills its positioned parent. The house photographs its pieces on a plain studio backdrop, black for the
+ * necklace sets and white for the bracelet and ring. Every photograph brings its own panel: a layer in the exact
+ * backdrop colour sampled from the file, so the picture reads as a jewel resting on velvet (or on white) at any
+ * aspect ratio, with no visible edge. A piece with no photograph gets a quiet hairline plate, never a stock icon.
  */
-export function ProductImage({
-  product,
-  sizes,
-  index = 0,
-  className,
-  preload,
-  blend = true,
-  fit = "contain",
-  quality = 75,
-  cap,
-}: ProductImageProps) {
+export function ProductImage({ product, sizes, index = 0, className, preload, blend = true, fit = "contain", quality = 75, cap, mat, lazy }: ProductImageProps) {
   const img = product.images[index];
 
   if (!img) {
     return (
-      <div
-        role="img"
-        aria-label={`${product.name}, SKU ${product.sku}. Photograph to follow.`}
-        className={cn(
-          "absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-b from-bone to-linen text-champagne-deep",
-          className,
-        )}
-      >
-        <IconGem size={34} strokeWidth={1} />
-        <span className="font-serif text-lg tracking-wide">{product.sku}</span>
+      <div role="img" aria-label={`${product.name}, SKU ${product.sku}. Photograph to follow.`} className={cn("absolute inset-0 grid place-items-center bg-bone", className)}>
+        <div className="grid place-items-center border border-champagne/50 px-6 py-8 text-center">
+          <span className="label !text-[0.625rem] text-champagne-deep">Photograph to follow</span>
+          <span className="price mt-2 text-[1.2rem] text-obsidian/70">{product.sku}</span>
+        </div>
       </div>
     );
   }
@@ -68,6 +54,7 @@ export function ProductImage({
       sizes={sizes}
       quality={quality}
       preload={preload}
+      loading={preload ? undefined : lazy === false ? "eager" : "lazy"}
       className={cn(fit === "contain" ? "object-contain" : "object-cover", !panel && blend && "mix-blend-multiply", className)}
     />
   );
@@ -77,6 +64,10 @@ export function ProductImage({
       <div className="relative w-full" style={{ maxWidth: cap, aspectRatio: `${img.width} / ${img.height}` }}>
         {photo}
       </div>
+    </div>
+  ) : mat ? (
+    <div className={cn("absolute inset-0", mat)}>
+      <div className="relative size-full">{photo}</div>
     </div>
   ) : (
     photo

@@ -6,8 +6,8 @@
  *                                [--timeout 90000] [--fallback-only]
  *
  * It drives a plain headless Chromium the way a visitor would: open the Maps search, open the
- * matching place, read the photo URLs the panel shows, request each at up to 2400 px
- * (lh3/lh5.googleusercontent.com, "=s2400"; Google never upscales, so a smaller original comes back as is)
+ * matching place, read the photo URLs the panel shows, request each at up to 1600 px
+ * (lh3/lh5.googleusercontent.com, "=s1600"; Google never upscales, so a smaller original comes back as is)
  * and validate it.
  *
  * It does NOT try to get past blocks. No stealth plugins, no CAPTCHA solving, no rotating
@@ -82,7 +82,7 @@ function toHiRes(url) {
   const u = url.replace(/^http:/, "https:");
   if (!/^https:\/\/lh\d\.googleusercontent\.com\//.test(u)) return null;
   if (/\/a(-|\/)/.test(new URL(u).pathname)) return null; // user avatars
-  return u.replace(/=[^=/]*$/, "") + "=s2400";
+  return u.replace(/=[^=/]*$/, "") + "=s1600";
 }
 
 /** Name, address, phone, website and weekly opening hours as the listing shows them. */
@@ -259,7 +259,7 @@ async function downloadPhotos(urls) {
       if (hashes.has(digest)) continue;
       hashes.add(digest);
       const n = saved.length + 1;
-      const out = await sharp(buf).rotate().resize({ width: 2400, height: 2400, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 86, mozjpeg: true, progressive: true }).toBuffer({ resolveWithObject: true });
+      const out = await sharp(buf).rotate().resize({ width: 1600, height: 1600, fit: "inside", withoutEnlargement: true }).jpeg({ quality: 86, mozjpeg: true, progressive: true }).toBuffer({ resolveWithObject: true });
       const file = `maps-${n}.jpg`;
       await fs.writeFile(path.join(OUT_DIR, file), out.data);
       saved.push({

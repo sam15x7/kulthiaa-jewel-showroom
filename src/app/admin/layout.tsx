@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Showroom portal",
-  description: "Demo portal for stock, bridal orders and private viewings. Sample data only.",
+  title: { absolute: "Showroom vault | Kulthiaa Jewel" },
+  robots: { index: false, follow: false, nocache: true },
 };
 
-/** The portal has its own chrome, so it sits outside the storefront layout. */
+/** The vault has its own chrome and no smooth-scroll layer. It sits outside the storefront layout. */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  return children;
+  return <div className="min-h-dvh bg-ivory text-obsidian">{children}</div>;
 }

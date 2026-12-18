@@ -1,13 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { BookingIntent } from "@/components/booking/booking-provider";
 import { IconCalendar, IconCheck, IconClose, IconPlus, IconStore, IconVideo, IconWhatsApp } from "@/components/icons";
 import { ProductImage } from "@/components/product-image";
-import { bookableDates, createBooking, isDayBookable, isSlotTaken, slotsFor, useBookings } from "@/lib/bookings";
+import { useCatalog } from "@/components/catalog/catalog-context";
+import { bookableDates, isDayBookable, isSlotTaken, slotsFor } from "@/lib/booking-rules";
 import { cn, formatINR } from "@/lib/format";
-import { useAllProducts } from "@/lib/inventory";
 import { shortlistStore } from "@/lib/shortlist";
 import { SITE, VIEWING_HOURS } from "@/lib/site";
 import {
@@ -75,8 +74,10 @@ function downloadIcs(b: Booking) {
 }
 
 export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onClose: () => void }) {
-  const bookings = useBookings();
-  const allProducts = useAllProducts();
+  const [bookings, setBookings] = useState<Booking[]>([]);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const allProducts = useCatalog();
   const byKey = useMemo(() => new Map(allProducts.map((p) => [p.sku, p])), [allProducts]);
 
   const [step, setStep] = useState(0);
@@ -94,8 +95,22 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
   const [notes, setNotes] = useState("");
   const [touchedDetails, setTouchedDetails] = useState(false);
   const [created, setCreated] = useState<Booking | null>(null);
+  const [honeypot, setHoneypot] = useState("");
 
   const dates = useMemo(() => bookableDates(35), []);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/api/bookings/slots", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : { slots: [] }))
+      .then((j: { slots: Array<Pick<Booking, "mode" | "date" | "time">> }) => {
+        if (live) setBookings(j.slots.map((x, i) => ({ ...x, id: `slot-${i}`, status: "requested" }) as Booking));
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const firstRender = useRef(true);
 
@@ -136,22 +151,45 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
     setStep((s) => Math.min(3, s + 1));
   }
 
-  function submit() {
+  async function submit() {
     setTouchedDetails(true);
-    if (!detailsValid || !date || !time) return;
-    const booking = createBooking({
-      mode,
-      date,
-      time,
-      clientZone: mode === "video" ? zone : undefined,
-      skus,
-      name: name.trim(),
-      phone: phone.trim(),
-      occasion,
-      notes: notes.trim() || undefined,
-    });
-    setCreated(booking);
-    setStep(4);
+    if (!detailsValid || !date || !time || submitting) return;
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      const res = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode,
+          date,
+          time,
+          clientZone: mode === "video" ? zone : undefined,
+          skus,
+          name: name.trim(),
+          phone: phone.trim(),
+          occasion,
+          notes: notes.trim() || undefined,
+          website: honeypot,
+        }),
+      });
+      const data = (await res.json()) as { ref?: string; error?: string; code?: string };
+      if (!res.ok || !data.ref) {
+        if (data.code === "slot_taken") {
+          setStep(1);
+          setTime(null);
+        }
+        setFormError(data.error ?? "We could not send your request. Please try again, or call us.");
+        return;
+      }
+      const at = new Date().toISOString();
+      setCreated({ id: data.ref, ref: data.ref, createdAt: at, mode, date, time, clientZone: mode === "video" ? zone : undefined, skus, name: name.trim(), phone: phone.trim(), occasion, notes: notes.trim() || undefined, status: "requested", history: [] });
+      setStep(4);
+    } catch {
+      setFormError("We could not reach the showroom just now. Please try again, or call +91 98301 17725.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -288,7 +326,7 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
                           taken && "opacity-40 hover:border-linen",
                         )}
                       >
-                        <span className="num text-[0.95rem] font-semibold">{formatTime12(t)}</span>
+                        <span className="num text-[0.95rem] font-medium">{formatTime12(t)}</span>
                         <span className="text-[0.75rem] opacity-80">
                           {taken
                             ? "Taken"
@@ -463,6 +501,17 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
                 placeholder="Wedding date, budget range, who is coming with you"
               />
             </div>
+            <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+              <label>
+                Website
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
+              </label>
+            </div>
+            {formError ? (
+              <p role="alert" className="border border-oxblood/40 px-4 py-3 text-[0.875rem] text-oxblood">
+                {formError}
+              </p>
+            ) : null}
             <button type="submit" className="sr-only">
               Request viewing
             </button>
@@ -472,7 +521,7 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
         {/* Step 4: confirmation */}
         {step === 4 && created ? (
           <div>
-            <div className="flex size-14 items-center justify-center rounded-full border border-champagne text-champagne-deep">
+            <div className="flex size-14 items-center justify-center border border-champagne text-champagne-deep">
               <IconCheck size={26} />
             </div>
             <h2
@@ -484,7 +533,7 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
             </h2>
             <p className="mt-3 max-w-md text-stone">
               The showroom will confirm your time with you on WhatsApp. Your reference is{" "}
-              <strong className="num font-semibold text-obsidian">{created.ref}</strong>.
+              <strong className="num font-medium text-obsidian">{created.ref}</strong>.
             </p>
 
             <dl className="mt-8 divide-y divide-linen border-y border-linen text-[0.9375rem]">
@@ -505,7 +554,7 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
             </dl>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              <a href={waLink(bookingRequestText(created))} target="_blank" rel="noopener noreferrer" className="btn btn-gold">
+              <a href={waLink(bookingRequestText(created))} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
                 <IconWhatsApp size={20} /> Send details on WhatsApp
               </a>
               <button type="button" onClick={() => downloadIcs(created)} className="btn btn-line">
@@ -514,17 +563,13 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
             </div>
 
             <p className="mt-8 border-l-2 border-champagne bg-bone px-4 py-3 text-[0.875rem] text-stone">
-              Concept demo: this request has been saved in your browser and is already in the{" "}
-              <Link href="/admin#appointments" target="_blank" className="link-quiet font-semibold text-obsidian">
-                Showroom Portal appointments queue
-              </Link>
-              .
+              Your request has reached our concierge. We will confirm the time with you on WhatsApp, usually within a few hours during showroom hours.
             </p>
           </div>
         ) : null}
       </div>
 
-      <footer className="border-t border-linen bg-ivory px-6 py-4">
+      <footer className="border-t border-obsidian/10 bg-alabaster px-6 py-4">
         {step < 4 && step >= 1 && (date || time) ? (
           <p className="mb-3 text-[0.8125rem] text-stone">
             {mode === "showroom" ? "At the showroom" : "On WhatsApp video"}
@@ -547,7 +592,7 @@ export function BookingWizard({ intent, onClose }: { intent: BookingIntent; onCl
                 Continue
               </button>
             ) : (
-              <button type="button" onClick={submit} className="btn btn-gold min-w-40">
+              <button type="button" onClick={submit} disabled={submitting} className="btn btn-ink min-w-40">
                 Request viewing
               </button>
             )}
@@ -592,7 +637,7 @@ function ModeCard({
         <span className="mt-1.5 block text-[0.9375rem] leading-relaxed text-stone">{body}</span>
       </span>
       {active ? (
-        <span className="absolute right-4 top-4 flex size-6 items-center justify-center rounded-full bg-obsidian text-ivory">
+        <span className="absolute right-4 top-4 flex size-6 items-center justify-center bg-obsidian text-ivory">
           <IconCheck size={14} />
         </span>
       ) : null}

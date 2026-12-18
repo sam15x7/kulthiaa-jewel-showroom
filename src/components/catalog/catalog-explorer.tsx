@@ -6,7 +6,6 @@ import { ProductCard } from "@/components/product-card";
 import { Sheet } from "@/components/sheet";
 import { COLLECTIONS } from "@/lib/collections";
 import { cn, pluralise } from "@/lib/format";
-import { useEffectiveProducts } from "@/lib/inventory";
 import { PRICE_BANDS, inBand, inCollection, orderCategories } from "@/lib/products";
 import type { CollectionSlug, Product } from "@/lib/types";
 
@@ -28,7 +27,7 @@ function sortProducts(list: Product[], sort: SortKey): Product[] {
 }
 
 export function CatalogExplorer({ products, initialCollection, lockCollection }: Props) {
-  const effective = useEffectiveProducts(products);
+  const effective = products;
   const [collection, setCollection] = useState<CollectionSlug | "all">(initialCollection ?? "all");
   const [category, setCategory] = useState<string>("all");
   const [bandId, setBandId] = useState<string>("any");
@@ -116,7 +115,7 @@ export function CatalogExplorer({ products, initialCollection, lockCollection }:
       </FilterGroup>
 
       {activeFilters ? (
-        <button type="button" onClick={clearAll} className="link-quiet text-[0.875rem] font-semibold text-obsidian">
+        <button type="button" onClick={clearAll} className="label link-edit !text-[0.625rem] text-obsidian">
           Clear all filters
         </button>
       ) : null}
@@ -132,7 +131,7 @@ export function CatalogExplorer({ products, initialCollection, lockCollection }:
       </aside>
 
       <div>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-linen pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-obsidian/10 pb-5">
           <p className="text-[0.9375rem] text-stone" aria-live="polite">
             {pluralise(filtered.length, "piece")}
           </p>
@@ -169,7 +168,7 @@ export function CatalogExplorer({ products, initialCollection, lockCollection }:
           </div>
         ) : (
           <div className="mt-16 max-w-md">
-            <p className="font-serif text-[1.9rem] leading-tight text-obsidian">No pieces match these filters.</p>
+            <p className="font-serif text-[1.9rem] font-light leading-tight text-obsidian">No pieces match these filters.</p>
             <p className="mt-3 text-stone">Try a wider price range or another category, or ask us what is in the vault.</p>
             <button type="button" onClick={clearAll} className="btn btn-line mt-6">
               Clear all filters
@@ -180,11 +179,11 @@ export function CatalogExplorer({ products, initialCollection, lockCollection }:
 
       <Sheet open={filtersOpen} onClose={() => setFiltersOpen(false)} label="Filters" panelClassName="max-w-[26rem]">
         <div className="flex h-full flex-col">
-          <header className="border-b border-linen px-6 py-5">
-            <p className="font-serif text-[1.5rem] text-obsidian">Filters</p>
+          <header className="border-b border-obsidian/10 px-6 py-5">
+            <p className="font-serif text-[1.6rem] font-light text-obsidian">Filters</p>
           </header>
           <div className="min-h-0 flex-1 overflow-y-auto px-6 py-8">{filterPanel}</div>
-          <footer className="border-t border-linen px-6 py-4">
+          <footer className="border-t border-obsidian/10 px-6 py-4">
             <button type="button" onClick={() => setFiltersOpen(false)} className="btn btn-ink w-full">
               Show {pluralise(filtered.length, "piece")}
             </button>
@@ -198,7 +197,7 @@ export function CatalogExplorer({ products, initialCollection, lockCollection }:
 function FilterGroup({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <fieldset>
-      <legend className="font-serif text-[1.35rem] leading-none text-obsidian">{title}</legend>
+      <legend className="font-serif text-[1.45rem] font-light leading-none text-obsidian">{title}</legend>
       <div className="mt-4">{children}</div>
     </fieldset>
   );
@@ -225,7 +224,7 @@ function RadioRow({
       <span
         className={cn(
           "relative pl-4 text-[0.9375rem] transition-colors before:absolute before:left-0 before:top-1/2 before:h-px before:w-2 before:-translate-y-1/2 before:bg-champagne before:opacity-0 before:transition-opacity peer-focus-visible:underline",
-          checked ? "font-semibold text-obsidian before:opacity-100" : "text-stone group-hover:text-obsidian",
+          checked ? "font-medium text-obsidian before:opacity-100" : "text-stone group-hover:text-obsidian",
         )}
       >
         {label}

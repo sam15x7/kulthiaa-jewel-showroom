@@ -1,9 +1,19 @@
 [
   {
+    "id": "obsidian",
+    "src": "/images/hero/couture-obsidian.webp",
+    "width": 1600,
+    "height": 628,
+    "alt": "A diamond necklace and chandelier earrings resting on black",
+    "source": "kulthiaajewel.com",
+    "credit": "Kulthiaa Jewel (toned to the site's obsidian, logo removed)",
+    "focal": "78% 50%"
+  },
+  {
     "id": "couture",
     "src": "/images/hero/couture.jpg",
-    "width": 1920,
-    "height": 753,
+    "width": 1600,
+    "height": 628,
     "alt": "A diamond necklace and chandelier earrings on a midnight-blue backdrop",
     "source": "kulthiaajewel.com",
     "credit": "Kulthiaa Jewel",
@@ -12,8 +22,8 @@
   {
     "id": "evening",
     "src": "/images/hero/evening.jpg",
-    "width": 1920,
-    "height": 753,
+    "width": 1600,
+    "height": 628,
     "alt": "A diamond flower cocktail ring and rose gold and diamond earrings on black",
     "source": "kulthiaajewel.com",
     "credit": "Kulthiaa Jewel",
@@ -22,8 +32,8 @@
   {
     "id": "bridal",
     "src": "/images/hero/bridal.jpg",
-    "width": 1920,
-    "height": 753,
+    "width": 1600,
+    "height": 628,
     "alt": "A four-strand diamond necklace with long matching earrings on black",
     "source": "kulthiaajewel.com",
     "credit": "Kulthiaa Jewel",

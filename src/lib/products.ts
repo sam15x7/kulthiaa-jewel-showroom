@@ -23,8 +23,8 @@ export function inCollection(p: Pick<Product, "collection" | "collections">, slu
   return p.collections ? p.collections.includes(slug) : p.collection === slug;
 }
 
-export function productsInCollection(slug: CollectionSlug): Product[] {
-  return PRODUCTS.filter((p) => inCollection(p, slug));
+export function productsInCollection(slug: CollectionSlug, products: Product[] = PRODUCTS): Product[] {
+  return products.filter((p) => inCollection(p, slug));
 }
 
 /**
@@ -40,10 +40,12 @@ const ARCH_PREFERENCE: Partial<Record<CollectionSlug, string>> = {
 /**
  * Which pieces the home page shows where, chosen so that no photograph appears twice on the page:
  * the five most valuable pieces are the "selected" spread, the next four bridal sets fill the
- * bridal band, and each collection arch takes one piece that is still unused.
+ * bridal band, and each collection arch takes one piece that is still unused. A collection with no
+ * piece of its own (Ishwaraa Gold, Taraash Polki and Kundan until pieces are added) borrows a spare photograph
+ * from the house and is flagged `borrowed`, so the arch can say "By appointment".
  */
-export function homePicks() {
-  const photographed = PRODUCTS.filter((p) => p.images.length > 0);
+export function homePicks(products: Product[] = PRODUCTS) {
+  const photographed = products.filter((p) => p.images.length > 0);
   const featured = photographed.slice(0, 5);
   const used = new Set(featured.map((p) => p.sku));
   const bridal = photographed
@@ -51,22 +53,30 @@ export function homePicks() {
     .slice(0, 4);
   for (const p of bridal) used.add(p.sku);
 
-  const arches = new Map<CollectionSlug, Product | undefined>();
+  const arches = new Map<CollectionSlug, { piece?: Product; borrowed: boolean }>();
   for (const c of COLLECTIONS) {
     const pool = photographed.filter((p) => inCollection(p, c.slug) && !used.has(p.sku));
     const pick = pool.find((p) => p.sku === ARCH_PREFERENCE[c.slug]) ?? pool[0];
     if (pick) used.add(pick.sku);
-    arches.set(c.slug, pick);
+    arches.set(c.slug, { piece: pick, borrowed: false });
+  }
+  for (const c of COLLECTIONS) {
+    const cur = arches.get(c.slug);
+    if (cur?.piece) continue;
+    const spare = photographed.find((p) => !used.has(p.sku));
+    if (spare) used.add(spare.sku);
+    arches.set(c.slug, { piece: spare, borrowed: true });
   }
   return { featured, bridal, archLead: (slug: CollectionSlug) => arches.get(slug) };
 }
 
-export function collectionsWithCounts() {
-  const { archLead } = homePicks();
+export function collectionsWithCounts(products: Product[] = PRODUCTS) {
+  const { archLead } = homePicks(products);
   return COLLECTIONS.map((c) => ({
     ...c,
-    count: PRODUCTS.filter((p) => inCollection(p, c.slug)).length,
-    lead: archLead(c.slug),
+    count: products.filter((p) => inCollection(p, c.slug)).length,
+    lead: archLead(c.slug)?.piece,
+    borrowed: archLead(c.slug)?.borrowed ?? false,
   }));
 }
 
