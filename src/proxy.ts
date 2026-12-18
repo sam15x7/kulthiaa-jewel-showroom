@@ -11,7 +11,7 @@ const COOKIE = "__Host-kj_session";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(COOKIE)?.value;
-  const wellFormed = Boolean(token && /^[A-Za-z0-9_-]{32,128}$/.test(token));
+  const wellFormed = Boolean(token && /^(d\.)?[A-Za-z0-9_.-]{32,160}$/.test(token));
   if (wellFormed) return NextResponse.next();
 
   if (pathname.startsWith("/api/")) {

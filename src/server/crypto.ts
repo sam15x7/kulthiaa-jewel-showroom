@@ -13,11 +13,14 @@ function parseKey(raw: string): Buffer {
 
 const g = globalThis as unknown as { __kjDemoKey?: Buffer };
 
-/** The 256-bit root key. Demo mode without a key uses a random per-process key (nothing durable depends on it). */
+/**
+ * The 256-bit root key. Demo mode without a key uses a fixed, published key: every demo instance must agree on it
+ * (see demo-session.ts), and the demo holds no real data and publishes its logins. Outside demo mode a key is required.
+ */
 function rootKey(): Buffer {
   if (env.vaultKeyRaw) return parseKey(env.vaultKeyRaw);
   if (!env.demo) throw new Error("VAULT_ENCRYPTION_KEY is required outside demo mode.");
-  return (g.__kjDemoKey ??= randomBytes(32));
+  return (g.__kjDemoKey ??= createHash("sha256").update("kulthiaa-jewel:public-demo-key:v1").digest());
 }
 
 const subkeys = new Map<string, Buffer>();

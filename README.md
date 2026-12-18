@@ -105,6 +105,10 @@ put per-deployment and preview addresses behind a team login, so share the addre
 
 - Verified here against local PostgreSQL 16 and demo mode. **Vercel Blob, Upstash Redis and Resend were not exercised against the real services** (no credentials in the build environment); their code paths are written to their documented REST and SDK contracts and fall back safely when unconfigured.
 - Demo data lives in memory and resets; do not enter real client details in the preview.
+- A demo deployment can run as several serverless instances that do not share memory. Demo logins are signed tokens, so
+  signing in works on any instance, but edits, uploads, bookings and lookbooks made in the vault live in the instance that
+  handled them and can be missing on the next request. Sign-out is recorded per instance. This is exactly what the database
+  mode removes, and it is why `verify.mjs` is only fully deterministic against a local server or a database-backed deployment.
 - A "locked 120 fps" cannot be proven in a headless browser. Motion is limited to `transform`, `opacity` and `clip-path`, idle work is zero, and low-end devices and reduced-motion users get a lighter tier.
 
 ## What is in it

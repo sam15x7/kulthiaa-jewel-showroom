@@ -1,6 +1,7 @@
 import "server-only";
 import { GENESIS_HASH, chainHash, verifyChain } from "../audit-chain";
 import { uuid } from "../crypto";
+import { revokeDemoSession, revokeDemoUserSessions } from "../demo-session";
 import type { AuditEntry, CollectionCover, GoldRate, Lookbook, SessionRecord, Store, StoredProduct, User } from "../types";
 import type { Booking, KarigarOrder } from "@/lib/types";
 
@@ -49,7 +50,7 @@ export function createMemoryStore(): Store {
       return users.delete(id);
     },
     async createSession(s) {
-      const rec: SessionRecord = { ...s, id: uuid() };
+      const rec: SessionRecord = { ...s, id: s.id ?? uuid() };
       sessions.set(rec.id, rec);
       return clone(rec);
     },
@@ -62,9 +63,11 @@ export function createMemoryStore(): Store {
       if (s) Object.assign(s, { lastSeenAt, expiresAt });
     },
     async deleteSession(id) {
+      revokeDemoSession(id);
       sessions.delete(id);
     },
     async deleteSessionsForUser(userId, exceptId) {
+      revokeDemoUserSessions(userId, exceptId);
       let n = 0;
       for (const [id, s] of sessions) {
         if (s.userId === userId && id !== exceptId) {

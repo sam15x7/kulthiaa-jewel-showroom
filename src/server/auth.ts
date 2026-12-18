@@ -1,9 +1,10 @@
 import "server-only";
 import { cookies, headers } from "next/headers";
 import type { NextRequest } from "next/server";
-import { decrypt, encrypt, hashIp, hmacHex, randomToken, safeEqual, sha256Hex } from "./crypto";
+import { decrypt, encrypt, hashIp, hmacHex, randomToken, safeEqual, sha256Hex, uuid } from "./crypto";
 import { env } from "./env";
 import { hashPassword, verifyDummy, verifyPassword } from "./password";
+import { isDemoRevoked, mintDemoToken, readDemoToken } from "./demo-session";
 import { rateLimit, LIMITS } from "./ratelimit";
 import { getStore } from "./store";
 import { newTotpSecret, otpauthUri, verifyTotp } from "./totp";
@@ -45,9 +46,10 @@ export function sessionCookie(token: string, maxAgeS = SESSION_HOURS * 3600) {
 
 /** Resolve a raw token to a live session: not expired, user enabled. Slides the 12-hour expiry forward. */
 export async function resolveToken(token: string | undefined | null): Promise<AuthContext | null> {
-  if (!token || token.length < 32 || token.length > 128) return null;
+  if (!token || token.length < 32 || token.length > 160) return null;
   const store = await getStore();
-  const session = await store.getSessionByHash(sha256Hex(token));
+  let session = await store.getSessionByHash(sha256Hex(token));
+  if (!session && env.demo) session = await demoSession(token);
   if (!session) return null;
   const now = Date.now();
   if (Date.parse(session.expiresAt) <= now) {
@@ -64,6 +66,16 @@ export async function resolveToken(token: string | undefined | null): Promise<Au
     extended = true;
   }
   return { user, session, csrf: csrfFor(session.id), extended };
+}
+
+/** Demo only: another instance issued this token. Accept it if it is signed, unexpired and not signed out here. */
+async function demoSession(token: string): Promise<SessionRecord | null> {
+  const t = readDemoToken(token);
+  if (!t || t.iat + SESSION_MS <= Date.now() || t.iat > Date.now() + 60_000) return null;
+  const user = await (await getStore()).getUserByUsername(t.username);
+  if (!user || isDemoRevoked(user.id, t.sid, t.iat)) return null;
+  const at = new Date(t.iat).toISOString();
+  return { id: t.sid, userId: user.id, tokenHash: sha256Hex(token), createdAt: at, lastSeenAt: new Date().toISOString(), expiresAt: new Date(t.iat + SESSION_MS).toISOString(), ipHash: "-", userAgent: "" };
 }
 
 /** For server components and layouts. Reads the cookie from the current request. */
@@ -140,9 +152,11 @@ export async function login(i: LoginInput): Promise<LoginResult> {
     }
   }
   await store.updateUser(user.id, { failedAttempts: 0, lockedUntil: null });
-  const token = randomToken(32);
   const now = Date.now();
+  const sid = uuid();
+  const token = env.demo ? mintDemoToken(user.username, sid, now) : randomToken(32);
   const session = await store.createSession({
+    id: sid,
     userId: user.id,
     tokenHash: sha256Hex(token),
     createdAt: new Date(now).toISOString(),

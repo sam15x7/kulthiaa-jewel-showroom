@@ -119,7 +119,7 @@ export interface Store {
   createUser(u: Omit<User, "id" | "createdAt" | "failedAttempts" | "lockedUntil" | "disabled" | "totpEnabled" | "totpSecretEnc">): Promise<User>;
   updateUser(id: string, patch: Partial<Omit<User, "id">>): Promise<User | null>;
   deleteUser(id: string): Promise<boolean>;
-  createSession(s: Omit<SessionRecord, "id">): Promise<SessionRecord>;
+  createSession(s: Omit<SessionRecord, "id"> & { id?: string }): Promise<SessionRecord>;
   getSessionByHash(tokenHash: string): Promise<SessionRecord | null>;
   touchSession(id: string, lastSeenAt: string, expiresAt: string): Promise<void>;
   deleteSession(id: string): Promise<void>;
